@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us | Ammaiyappan Furnitures Udangudi</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    /* Stanley Two-Tone Why We Exist */
+    .stanley-box { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px; align-items: center; }
+    .two-tone-title { font-size: 3rem; font-weight: 800; line-height: 1.05; margin-bottom: 18px; }
+    .two-tone-title span { color: #b5aba2; display: block; }
+    .two-tone-title strong { color: var(--brand-purple); display: block; }
+    .vision-quote { font-weight: 700; color: var(--brand-magenta); letter-spacing: 0.5px; line-height: 1.7; border-left: 4px solid var(--brand-gold); padding-left: 16px; margin-top: 16px; }
+
+    /* D'LIFE Auto-Rotating 5 Hanging Circles */
+    .hang-line { border-top: 2px solid #cbb2e0; max-width: 960px; margin: 40px auto 0; display: flex; justify-content: space-around; flex-wrap: wrap; gap: 15px; }
+    .hang-item { text-align: center; cursor: pointer; position: relative; padding-top: 28px; width: 165px; }
+    .hang-item::before { content: ''; position: absolute; top: 0; left: 50%; width: 2px; height: 28px; background: var(--brand-magenta); }
+    .hang-circle {
+      width: 115px; height: 115px; border-radius: 50%; border: 3px solid var(--brand-blue); background: var(--white);
+      margin: 0 auto; display: flex; flex-direction: column; justify-content: center; align-items: center;
+      padding: 10px; font-weight: 700; font-size: 0.85rem; color: var(--brand-purple); transition: 0.4s;
+    }
+    .hang-item.active .hang-circle { background: linear-gradient(135deg, var(--brand-magenta), var(--brand-purple)); color: var(--brand-gold); border-color: var(--brand-gold); transform: scale(1.08); box-shadow: 0 10px 25px rgba(74, 0, 128, 0.28); }
+    .hang-desc-box {
+      max-width: 760px; margin: 28px auto 0; background: var(--white); padding: 26px 32px;
+      border-radius: 12px; border: 2px solid #e2ccf2; text-align: center; box-shadow: 0 8px 24px rgba(74, 0, 128, 0.08);
+      transition: opacity 0.35s ease;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-bar">
+  <div>Call Us: <a href="tel:+918344667979">+91 83446 67979 / 88074 37979</a> &nbsp;|&nbsp; Udangudi, Tiruchendur</div>
+  <div class="top-socials">
+    <!-- WhatsApp -->
+    <a href="https://wa.me/918344667979" target="_blank" rel="noopener" title="WhatsApp" aria-label="WhatsApp">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm5.82 14.01c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.17-4.94-4.36-.14-.19-1.18-1.57-1.18-3 0-1.43.75-2.13 1.01-2.42.27-.29.58-.36.78-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.19-.15.31-.29.48-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.35 1.46.29.14.46.12.63-.07.17-.19.73-.85.92-1.14.19-.29.39-.24.66-.14.27.1 1.7.8 1.99.95.29.14.49.22.56.34.07.12.07.69-.17 1.37z"/></svg>
+    </a>
+    <!-- Instagram -->
+    <a href="https://instagram.com" target="_blank" rel="noopener" title="Instagram" aria-label="Instagram">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2zm-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6zm9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25zM12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/></svg>
+    </a>
+    <!-- Facebook -->
+    <a href="https://facebook.com" target="_blank" rel="noopener" title="Facebook" aria-label="Facebook">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/></svg>
+    </a>
+  </div>
+</div>
+  <header>
+    <a href="index.html" class="brand-box">
+      <img src="images/logo.jpg" alt="AF Logo" class="brand-logo-img">
+      <div class="brand-divider"></div>
+      <div class="brand-text"><h1>AMMAIYAPPAN FURNITURES</h1></div>
+    </a>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html" class="active">About Us</a></li>
+        <li class="dropdown">
+          <a href="furniture.html">All Furniture &#9662;</a>
+          <div class="dropdown-menu">
+            <a href="furniture.html?cat=bedroom">Wooden Cots &amp; Beds</a>
+            <a href="furniture.html?cat=living">Luxury Sofa Sets</a>
+            <a href="furniture.html?cat=wardrobe">Steel &amp; Wood Almirahs</a>
+            <a href="furniture.html?cat=dining">Dining Table Sets</a>
+            <a href="furniture.html?cat=pooja">Pooja Mandapams</a>
+            <a href="furniture.html?cat=office">Office &amp; Study</a>
+          </div>
+        </li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="contact.html">Contact Us</a></li>
+      </ul>
+    </nav>
+    <button onclick="openQuoteModal()" class="btn-quote">GET A QUOTE</button>
+  </header>
+
+  <!-- Unique Hero Banner -->
+  <div class="page-hero" style="background-image: url('images/about.webp');">
+    <h2>About Us</h2>
+    <p>LET'S SEE WHO WE ARE</p>
+  </div>
+
+  <!-- Our Story (Detailed Content) -->
+  <section class="reveal">
+    <div class="split-grid">
+      <img src="images/g12.jpg" alt="Our Showroom Story" class="split-img reveal-left">
+      <div>
+        <small style="color: var(--brand-magenta); font-weight: 800; letter-spacing: 2px;">OUR STORY</small>
+        <h2 style="font-size: 2.1rem; color: var(--brand-purple); margin: 8px 0 14px;">Crafting Comfort &amp; Trust in Udangudi</h2>
+        <p style="color: var(--text-muted); margin-bottom: 14px;">
+          Founded by Proprietor <strong>R. Vetrivel</strong> on Paramankurichi Road near Salma Matriculation School, <strong>Ammaiyappan Furnitures</strong> began with a clear vision: to provide families in Udangudi and surrounding towns with genuine, long-lasting furniture without inflated city showroom markups.
+        </p>
+        <p style="color: var(--text-muted); margin-bottom: 14px;">
+          Over the years, we have grown into a complete home and office furnishing landmark serving Tiruchendur, Kayalpattinam, Nazareth, Sathankulam, Thisaiyanvilai, and Kulasekarapattinam. Every teak wood cot, heavy-gauge steel almirah, plush sofa set, and dining table in our showroom is inspected for strength, weather durability, and fine polish finish.
+        </p>
+      </div>
+    </div>
+  </section>
+  <!-- Stanley Style Why We Exist -->
+  <section class="reveal" style="background: var(--bg-soft);">
+    <div class="stanley-box">
+      <div>
+        <div class="two-tone-title"><span>WHY</span><strong>WE EXIST</strong></div>
+        <p style="color: var(--text-muted); font-size: 1.05rem;">To bring enduring craftsmanship, honest showroom pricing, and timeless comfort into every home across South Tamil Nadu.</p>
+        <p class="vision-quote">TO BE THE MOST TRUSTED SHOWROOM FOR PURE TEAK WOOD, HEAVY STEEL ALMIRAH &amp; MODERN LIVING FURNITURE — PASSIONATELY CRAFTED TO LAST FOR GENERATIONS.</p>
+      </div>
+      <img src="images/whyexist.webp" alt="Teak Craftsmanship" class="split-img reveal-right">
+    </div>
+  </section>
+
+  <!-- D'LIFE Style Auto-Rotating 5 Hanging Circles -->
+  <section class="reveal">
+    <h2 class="section-title">Just One Showroom for Selection, Craftsmanship &amp; Delivery</h2>
+    <p class="section-sub">Watch how we bring your dream furniture home (Click any circle to explore)</p>
+
+    <div class="hang-line">
+      <div class="hang-item active" onclick="setHangStep(0)"><div class="hang-circle">1. Showroom Consultation</div></div>
+      <div class="hang-item" onclick="setHangStep(1)"><div class="hang-circle">2. Custom Size &amp; Finish</div></div>
+      <div class="hang-item" onclick="setHangStep(2)"><div class="hang-circle">3. Quality Craftsmanship</div></div>
+      <div class="hang-item" onclick="setHangStep(3)"><div class="hang-circle">4. Safe Doorstep Delivery</div></div>
+      <div class="hang-item" onclick="setHangStep(4)"><div class="hang-circle">5. Warranty &amp; Support</div></div>
+    </div>
+
+    <div class="hang-desc-box" id="hangDescBox">
+      <h4 id="hangTitle" style="color: var(--brand-purple); margin-bottom: 8px; font-size: 1.2rem;">1. Showroom Consultation</h4>
+      <p id="hangText" style="color: var(--text-muted);">Visit our Paramankurichi Road showroom in Udangudi to explore seasoned teak wood cots, heavy-gauge steel almirahs, cushion sofas, and dining sets with personalized guidance.</p>
+    </div>
+  </section>
+
+  <div class="modal" id="quoteModal">
+    <div class="modal-content">
+      <span class="close-modal" onclick="closeQuoteModal()">&times;</span>
+      <h3 style="color: var(--brand-purple); margin-bottom: 12px;">Request a Quick Quote</h3>
+      <form onsubmit="sendQuoteWhatsApp(event)">
+        <input type="text" id="qName" placeholder="Your Name" required style="width:100%; padding:10px; margin-bottom:12px; border:1px solid #ccc; border-radius:6px;">
+        <input type="tel" id="qPhone" placeholder="Mobile Number" required style="width:100%; padding:10px; margin-bottom:12px; border:1px solid #ccc; border-radius:6px;">
+        <input type="text" id="qItem" placeholder="Furniture Requirement" required style="width:100%; padding:10px; margin-bottom:15px; border:1px solid #ccc; border-radius:6px;">
+        <button type="submit" class="btn" style="width:100%; justify-content:center;">Send Quote Request &rarr;</button>
+      </form>
+    </div>
+  </div>
+
+ <footer>
+    <div class="footer-grid" style="grid-template-columns: 1.3fr 0.8fr 1.1fr 1fr; gap: 32px; align-items: start;">
+      <!-- Column 1: Logo, Tagline & Round SVG Social Icons -->
+      <div>
+        <div style="display:flex; align-items:center; gap:12px; margin-bottom:14px;">
+          <img src="images/logo.jpg" alt="AF Logo" style="width:52px; height:52px; border-radius:50%; object-fit:cover; border:2px solid var(--brand-gold);">
+          <h4 style="margin-bottom:0; font-size:1.08rem;">AMMAIYAPPAN FURNITURES</h4>
+        </div>
+        <p style="font-size:0.9rem; line-height:1.65; color:#e9d5ff; margin-bottom:16px;">
+          <strong>The Address of Quality</strong> (Prop: R. Vetrivel). Pure Teak Wood, Heavy Steel Almirahs &amp; Luxury Home Furniture Showroom in Udangudi.
+        </p>
+        <div class="footer-socials" style="display:flex; gap:12px; align-items:center;">
+          <!-- WhatsApp Circle Icon -->
+          <a href="https://wa.me" target="_blank" title="WhatsApp" style="width:38px; height:38px; border-radius:50%; display:inline-flex; align-items:center; justify-content:center; padding:0; background:rgba(255,255,255,0.12); border:1px solid var(--brand-gold);">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm5.82 14.01c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.17-4.94-4.36-.14-.19-1.18-1.57-1.18-3 0-1.43.75-2.13 1.01-2.42.27-.29.58-.36.78-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.19-.15.31-.29.48-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.35 1.46.29.14.46.12.63-.07.17-.19.73-.85.92-1.14.19-.29.39-.24.66-.14.27.1 1.7.8 1.99.95.29.14.49.22.56.34.07.12.07.69-.17 1.37z"/></svg>
+          </a>
+          <!-- Instagram Circle Icon -->
+          <a href="https://instagram.com" target="_blank" title="Instagram" style="width:38px; height:38px; border-radius:50%; display:inline-flex; align-items:center; justify-content:center; padding:0; background:rgba(255,255,255,0.12); border:1px solid var(--brand-gold);">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2zm-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6zm9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25zM12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/></svg>
+          </a>
+          <!-- Facebook Circle Icon -->
+          <a href="https://facebook.com" target="_blank" title="Facebook" style="width:38px; height:38px; border-radius:50%; display:inline-flex; align-items:center; justify-content:center; padding:0; background:rgba(255,255,255,0.12); border:1px solid var(--brand-gold);">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Column 2: Quick Links -->
+      <div>
+        <h4 style="margin-bottom:14px;">Quick Links</h4>
+        <ul style="line-height:2.1;">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="furniture.html">All Furniture</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+      </div>
+
+      <!-- Column 3: Get In Touch -->
+      <div>
+        <h4 style="margin-bottom:14px;">Get In Touch</h4>
+        <p style="font-size:0.78rem; color:var(--brand-gold); font-weight:700; letter-spacing:1px; margin-bottom:4px;">CALL US</p>
+        <p style="font-size:0.9rem; margin-bottom:12px;">+91 83446 67979<br>+91 88074 37979 | 95146 67979</p>
+        <p style="font-size:0.78rem; color:var(--brand-gold); font-weight:700; letter-spacing:1px; margin-bottom:4px;">ADDRESS</p>
+        <p style="font-size:0.9rem; line-height:1.55;">123/1 Paramankurichi Road,<br>Near Salma Matriculation School,<br>Udangudi – 628 203, Tamil Nadu.</p>
+      </div>
+
+      <!-- Column 4: Compact Location Map -->
+      <div>
+        <h4 style="margin-bottom:14px;">Location</h4>
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3946.5886384301502!2d78.03107279999999!3d8.441993300000002!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3b0385ea11a4bef5%3A0x1e5e772942eea6c7!2sAmmaiyappan%20Furniture!5e0!3m2!1sen!2sin!4v1796281505043!5m2!1sen!2sin" width="400" height="300" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+      </div>
+    </div>
+
+    <div class="footer-bottom" style="width:100%; display:block; text-align:center; margin-top:26px; padding-top:16px; border-top:1px solid rgba(255,255,255,0.15);">
+      &copy; 2026 All rights reserved by Ammaiyappan Furnitures Udangudi
+    </div>
+  </footer>
+  <script src="js/script.js"></script>
+  <script>
+    const hangSteps = [
+      { title: "1. Showroom Consultation", text: "Visit our Paramankurichi Road showroom in Udangudi to explore seasoned teak wood cots, heavy-gauge steel almirahs, cushion sofas, and dining sets with personalized guidance." },
+      { title: "2. Custom Size & Finish", text: "Every home is unique. Choose your exact dimensions, wood polish shades, upholstery fabrics, or steel almirah colors tailored to match your bedroom and living room space." },
+      { title: "3. Quality Craftsmanship", text: "Built using 100% seasoned, termite-resistant teak wood and rust-proof powder-coated steel to ensure durability that withstands coastal weather for decades." },
+      { title: "4. Safe Doorstep Delivery", text: "Our dedicated delivery team ensures careful packing, safe transportation, and complete room setup across Udangudi, Tiruchendur, Kayalpattinam, Sathankulam, and Thisaiyanvilai." },
+      { title: "5. Warranty & Support", text: "We stand behind every piece with comprehensive structural warranty and responsive local customer support directly from our Udangudi showroom team." }
+    ];
+    let hangIdx = 0;
+    function setHangStep(i) {
+      hangIdx = i;
+      document.querySelectorAll('.hang-item').forEach(function(el, idx) { el.classList.toggle('active', idx === i); });
+      const box = document.getElementById('hangDescBox');
+      box.style.opacity = '0.2';
+      setTimeout(function() {
+        document.getElementById('hangTitle').innerText = hangSteps[i].title;
+        document.getElementById('hangText').innerText = hangSteps[i].text;
+        box.style.opacity = '1';
+      }, 180);
+    }
+    setInterval(function() { setHangStep((hangIdx + 1) % hangSteps.length); }, 1800);
+  </script>
+</body>
+</html>

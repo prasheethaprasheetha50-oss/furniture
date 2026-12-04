@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>All Furniture | Ammaiyappan Furnitures Udangudi</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .catalog-bar {
+      background: var(--bg-soft); padding: 14px 6%; border-bottom: 2px solid #e2ccf2;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+    }
+    .cat-tabs { display: flex; gap: 10px; flex-wrap: wrap; }
+    .cat-tab {
+      background: var(--white); border: 1px solid #cbb2e0; color: var(--brand-purple);
+      padding: 8px 16px; border-radius: 6px; font-weight: 700; font-size: 0.85rem;
+      cursor: pointer; transition: 0.3s; text-transform: uppercase;
+    }
+    .cat-tab:hover, .cat-tab.active { background: var(--brand-magenta); color: var(--white); border-color: var(--brand-magenta); }
+    .cat-search {
+      padding: 9px 16px; border: 2px solid var(--brand-purple); border-radius: 25px;
+      width: 260px; font-size: 0.9rem; outline: none;
+    }
+    .sub-drawer {
+      display: none; background: var(--white); border-bottom: 3px solid var(--brand-gold);
+      padding: 16px 6%; box-shadow: 0 10px 25px rgba(74, 0, 128, 0.12);
+    }
+    .sub-drawer.open { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px; }
+    .sub-pills { display: flex; gap: 10px; flex-wrap: wrap; }
+    .sub-pill {
+      background: var(--brand-pink-soft); color: var(--brand-purple); border: 1px solid var(--brand-magenta);
+      padding: 7px 16px; border-radius: 20px; font-weight: 600; font-size: 0.88rem; cursor: pointer; transition: 0.3s;
+    }
+    .sub-pill:hover, .sub-pill.active { background: var(--brand-purple); color: var(--brand-gold); }
+    .cat-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(265px, 1fr)); gap: 24px; }
+    .detail-view { display: none; }
+    .detail-split { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 40px; align-items: start; }
+    .main-stage {
+      border: 2px solid #eadcf5; border-radius: 14px; overflow: hidden; height: 380px;
+      background: var(--bg-soft); position: relative;
+    }
+    .main-stage img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease; }
+    .main-stage:hover img { transform: scale(1.08); }
+    .thumb-strip { display: flex; gap: 12px; margin-top: 14px; }
+    .thumb-box {
+      width: 82px; height: 70px; border-radius: 8px; overflow: hidden; cursor: pointer;
+      border: 2px solid #d8c8b4; opacity: 0.7; transition: 0.3s;
+    }
+    .thumb-box.active, .thumb-box:hover { border-color: var(--brand-magenta); opacity: 1; }
+    .thumb-box img { width: 100%; height: 100%; object-fit: cover; }
+    .acc-item { border-bottom: 1px solid #e2ccf2; }
+    .acc-head {
+      width: 100%; background: none; border: none; padding: 14px 4px; text-align: left;
+      font-size: 1rem; font-weight: 700; color: var(--brand-purple); cursor: pointer;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .acc-body { display: none; padding: 0 4px 14px; color: var(--text-muted); font-size: 0.93rem; line-height: 1.6; }
+    .acc-item.open .acc-body { display: block; }
+    .related-strip { margin-top: 50px; padding-top: 30px; border-top: 2px solid #eadcf5; }
+    .related-row { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 20px; margin-top: 20px; }
+    .rel-card {
+      background: var(--white); border: 1px solid #eadcf5; border-radius: 10px; overflow: hidden;
+      cursor: pointer; transition: 0.3s;
+    }
+    .rel-card:hover { transform: translateY(-5px); border-color: var(--brand-magenta); }
+    .rel-card img { width: 100%; height: 165px; object-fit: cover; }
+    .rel-card h4 { padding: 12px; font-size: 0.98rem; color: var(--brand-purple); text-align: center; }
+  </style>
+</head>
+<body>
+
+  <div class="top-bar">
+  <div>Call Us: <a href="tel:+918344667979">+91 83446 67979 / 88074 37979</a> &nbsp;|&nbsp; Udangudi, Tiruchendur</div>
+  <div class="top-socials">
+    <!-- WhatsApp -->
+    <a href="https://wa.me/918344667979" target="_blank" rel="noopener" title="WhatsApp" aria-label="WhatsApp">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm5.82 14.01c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.17-4.94-4.36-.14-.19-1.18-1.57-1.18-3 0-1.43.75-2.13 1.01-2.42.27-.29.58-.36.78-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.19-.15.31-.29.48-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.35 1.46.29.14.46.12.63-.07.17-.19.73-.85.92-1.14.19-.29.39-.24.66-.14.27.1 1.7.8 1.99.95.29.14.49.22.56.34.07.12.07.69-.17 1.37z"/></svg>
+    </a>
+    <!-- Instagram -->
+    <a href="https://instagram.com" target="_blank" rel="noopener" title="Instagram" aria-label="Instagram">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2zm-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6zm9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25zM12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/></svg>
+    </a>
+    <!-- Facebook -->
+    <a href="https://facebook.com" target="_blank" rel="noopener" title="Facebook" aria-label="Facebook">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/></svg>
+    </a>
+  </div>
+</div>
+
+  <header>
+    <a href="index.html" class="brand-box">
+      <img src="images/logo.jpg" alt="AF Logo" class="brand-logo-img">
+      <div class="brand-divider"></div>
+      <div class="brand-text"><h1>AMMAIYAPPAN FURNITURES</h1></div>
+    </a>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li class="dropdown">
+          <a href="furniture.html" class="active">All Furniture &#9662;</a>
+          <div class="dropdown-menu">
+            <a href="furniture.html?cat=bedroom">Wooden Cots & Beds</a>
+            <a href="furniture.html?cat=living">Luxury Sofa Sets</a>
+            <a href="furniture.html?cat=wardrobe">Steel & Wood Almirahs</a>
+            <a href="furniture.html?cat=dining">Dining Table Sets</a>
+            <a href="furniture.html?cat=pooja">Pooja Mandapams</a>
+            <a href="furniture.html?cat=office">Office & Study</a>
+          </div>
+        </li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="contact.html">Contact Us</a></li>
+      </ul>
+    </nav>
+    <button onclick="openQuoteModal()" class="btn-quote">GET A QUOTE</button>
+  </header>
+    <!-- Left Slide-Out Side Drawer (Ashley Furniture Style) -->
+  <div class="side-drawer" id="sideSubDrawer">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px; border-bottom:2px solid var(--brand-gold); padding-bottom:10px;">
+      <h3 id="sideDrawerTitle" style="color:var(--brand-purple); font-size:1.1rem;">CATEGORIES</h3>
+      <button onclick="closeSideDrawer()" style="background:none; border:none; font-size:1.4rem; color:var(--brand-magenta); cursor:pointer;">&#10005;</button>
+    </div>
+    <div id="sideSubList"></div>
+  </div>
+
+
+  <div class="catalog-bar">
+    <div class="cat-tabs">
+      <button class="cat-tab active" onclick="openRoomMenu('all', this)">All Collections</button>
+      <button class="cat-tab" onclick="openRoomMenu('living', this)">Living Room</button>
+      <button class="cat-tab" onclick="openRoomMenu('bedroom', this)">Bedroom</button>
+      <button class="cat-tab" onclick="openRoomMenu('dining', this)">Dining Room</button>
+      <button class="cat-tab" onclick="openRoomMenu('wardrobe', this)">Wardrobes & Storage</button>
+      <button class="cat-tab" onclick="openRoomMenu('pooja', this)">Pooja Mandir</button>
+      <button class="cat-tab" onclick="openRoomMenu('office', this)">Home Office</button>
+    </div>
+    <input type="text" id="liveSearchInput" class="cat-search" placeholder="Search furniture (e.g. Teak, Sofa)..." onkeyup="searchCatalog()">
+  </div>
+
+  <div class="sub-drawer" id="subDrawer">
+    <div class="sub-pills" id="subPillsBox"></div>
+    <button onclick="document.getElementById('subDrawer').classList.remove('open')" style="background:none; border:none; color:var(--brand-magenta); font-weight:700; cursor:pointer;">Close &#10005;</button>
+  </div>
+
+  <section id="catalogSection">
+    <div id="gridView">
+      <h2 class="section-title" id="gridHeading">All Furniture Collections</h2>
+      <p class="section-sub">Click on any furniture item to view multi-angle images, dimensions &amp; specifications</p>
+      <div class="cat-grid" id="furnitureGrid"></div>
+    </div>
+
+    <div class="detail-view" id="detailView">
+      <button onclick="backToGrid()" class="btn" style="margin-bottom: 22px; background: var(--brand-purple);">&larr; Back to Collection</button>
+      <div class="detail-split">
+        <div>
+          <div class="main-stage"><img id="dtMainImg" src="" alt="Product"></div>
+          <div class="thumb-strip" id="dtThumbs"></div>
+        </div>
+        <div>
+          <small id="dtCatTag" style="color: var(--brand-magenta); font-weight: 800; text-transform: uppercase; letter-spacing: 1px;"></small>
+          <h2 id="dtTitle" style="font-size: 2.1rem; color: var(--brand-purple); margin: 6px 0 12px;"></h2>
+          <p style="background: var(--brand-pink-soft); padding: 12px 16px; border-left: 4px solid var(--brand-magenta); border-radius: 6px; font-size: 0.9rem; margin-bottom: 20px;">
+            <strong>Showroom Availability:</strong> Ready at Udangudi Showroom &bull; Safe Doorstep Delivery across Tiruchendur, Kayalpattinam, Sathankulam &amp; Thisaiyanvilai.
+          </p>
+          <div class="acc-item open">
+            <button class="acc-head" onclick="this.parentElement.classList.toggle('open')">Description <span>&#9662;</span></button>
+            <div class="acc-body" id="dtDesc"></div>
+          </div>
+          <div class="acc-item">
+            <button class="acc-head" onclick="this.parentElement.classList.toggle('open')">Dimensions <span>&#9662;</span></button>
+            <div class="acc-body" id="dtDim"></div>
+          </div>
+          <div class="acc-item">
+            <button class="acc-head" onclick="this.parentElement.classList.toggle('open')">Specifications &amp; Warranty <span>&#9662;</span></button>
+            <div class="acc-body" id="dtSpec"></div>
+          </div>
+          <div class="acc-item">
+            <button class="acc-head" onclick="this.parentElement.classList.toggle('open')">Cleaning &amp; Care Instructions <span>&#9662;</span></button>
+            <div class="acc-body" id="dtCare"></div>
+          </div>
+          <button id="dtQuoteBtn" class="btn" style="margin-top: 22px; width: 100%; justify-content: center;">Request Quote For This Model &rarr;</button>
+        </div>
+      </div>
+
+      <div class="related-strip">
+        <h3 style="font-size: 1.6rem; color: var(--brand-purple); text-align: center;">More From This Collection</h3>
+        <div class="related-row" id="relatedRow"></div>
+      </div>
+    </div>
+  </section>
+  <div class="modal" id="quoteModal">
+    <div class="modal-content">
+      <span class="close-modal" onclick="closeQuoteModal()">&times;</span>
+      <h3 style="color: var(--brand-purple); margin-bottom: 12px;">Request a Quick Quote</h3>
+      <form onsubmit="sendQuoteWhatsApp(event)">
+        <input type="text" id="qName" placeholder="Your Name" required style="width:100%; padding:10px; margin-bottom:12px; border:1px solid #ccc; border-radius:6px;">
+        <input type="tel" id="qPhone" placeholder="Mobile Number" required style="width:100%; padding:10px; margin-bottom:12px; border:1px solid #ccc; border-radius:6px;">
+        <input type="text" id="qItem" placeholder="Furniture Requirement" required style="width:100%; padding:10px; margin-bottom:15px; border:1px solid #ccc; border-radius:6px;">
+        <button type="submit" class="btn" style="width:100%; justify-content:center;">Send Quote Request &rarr;</button>
+      </form>
+    </div>
+  </div>
+
+   <footer>
+    <div class="footer-grid" style="grid-template-columns: 1.3fr 0.8fr 1.1fr 1fr; gap: 32px; align-items: start;">
+      <!-- Column 1: Logo, Tagline & Round SVG Social Icons -->
+      <div>
+        <div style="display:flex; align-items:center; gap:12px; margin-bottom:14px;">
+          <img src="images/logo.jpg" alt="AF Logo" style="width:52px; height:52px; border-radius:50%; object-fit:cover; border:2px solid var(--brand-gold);">
+          <h4 style="margin-bottom:0; font-size:1.08rem;">AMMAIYAPPAN FURNITURES</h4>
+        </div>
+        <p style="font-size:0.9rem; line-height:1.65; color:#e9d5ff; margin-bottom:16px;">
+          <strong>The Address of Quality</strong> (Prop: R. Vetrivel). Pure Teak Wood, Heavy Steel Almirahs &amp; Luxury Home Furniture Showroom in Udangudi.
+        </p>
+        <div class="footer-socials" style="display:flex; gap:12px; align-items:center;">
+          <!-- WhatsApp Circle Icon -->
+          <a href="https://wa.me" target="_blank" title="WhatsApp" style="width:38px; height:38px; border-radius:50%; display:inline-flex; align-items:center; justify-content:center; padding:0; background:rgba(255,255,255,0.12); border:1px solid var(--brand-gold);">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm5.82 14.01c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.17-4.94-4.36-.14-.19-1.18-1.57-1.18-3 0-1.43.75-2.13 1.01-2.42.27-.29.58-.36.78-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.19-.15.31-.29.48-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.35 1.46.29.14.46.12.63-.07.17-.19.73-.85.92-1.14.19-.29.39-.24.66-.14.27.1 1.7.8 1.99.95.29.14.49.22.56.34.07.12.07.69-.17 1.37z"/></svg>
+          </a>
+          <!-- Instagram Circle Icon -->
+          <a href="https://instagram.com" target="_blank" title="Instagram" style="width:38px; height:38px; border-radius:50%; display:inline-flex; align-items:center; justify-content:center; padding:0; background:rgba(255,255,255,0.12); border:1px solid var(--brand-gold);">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2zm-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6zm9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25zM12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/></svg>
+          </a>
+          <!-- Facebook Circle Icon -->
+          <a href="https://facebook.com" target="_blank" title="Facebook" style="width:38px; height:38px; border-radius:50%; display:inline-flex; align-items:center; justify-content:center; padding:0; background:rgba(255,255,255,0.12); border:1px solid var(--brand-gold);">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Column 2: Quick Links -->
+      <div>
+        <h4 style="margin-bottom:14px;">Quick Links</h4>
+        <ul style="line-height:2.1;">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="furniture.html">All Furniture</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+      </div>
+
+      <!-- Column 3: Get In Touch -->
+      <div>
+        <h4 style="margin-bottom:14px;">Get In Touch</h4>
+        <p style="font-size:0.78rem; color:var(--brand-gold); font-weight:700; letter-spacing:1px; margin-bottom:4px;">CALL US</p>
+        <p style="font-size:0.9rem; margin-bottom:12px;">+91 83446 67979<br>+91 88074 37979 | 95146 67979</p>
+        <p style="font-size:0.78rem; color:var(--brand-gold); font-weight:700; letter-spacing:1px; margin-bottom:4px;">ADDRESS</p>
+        <p style="font-size:0.9rem; line-height:1.55;">123/1 Paramankurichi Road,<br>Near Salma Matriculation School,<br>Udangudi – 628 203, Tamil Nadu.</p>
+      </div>
+
+      <!-- Column 4: Compact Location Map -->
+      <div>
+        <h4 style="margin-bottom:14px;">Location</h4>
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3946.5886384301502!2d78.03107279999999!3d8.441993300000002!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3b0385ea11a4bef5%3A0x1e5e772942eea6c7!2sAmmaiyappan%20Furniture!5e0!3m2!1sen!2sin!4v1796281505043!5m2!1sen!2sin" width="400" height="300" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+      </div>
+    </div>
+
+    <div class="footer-bottom" style="width:100%; display:block; text-align:center; margin-top:26px; padding-top:16px; border-top:1px solid rgba(255,255,255,0.15);">
+      &copy; 2026 All rights reserved by Ammaiyappan Furnitures Udangudi
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+  <script>
+    const subMenus = {
+      living: ["All Living Room", "Carved Teak Sofas", "Cushion Sofas", "Lounge & Bamboo Chairs"],
+      bedroom: ["All Bedroom", "King Size Teak Cots", "Chest of Drawers"],
+      dining: ["All Dining", "4-Seater Dining Sets", "Cane Dining Chairs"],
+      wardrobe: ["All Wardrobes", "Steel Almirahs", "Wooden Mirror Wardrobes"],
+      pooja: ["All Pooja Mandir", "Carved Mandapam", "Pillared Teak Mandir"],
+      office: ["All Office", "Executive Desks", "Solid Wood Study Tables"]
+    };
+
+    const products = [
+      { id: 1, cat: "bedroom", sub: "King Size Teak Cots", title: "Royal Carved Teak King Cot", imgs: ["images/cot.jpg", "images/g2.jpg", "images/g10.jpg"], desc: "Handcrafted from 100% seasoned pure teak wood with a plush upholstered backrest headboard for superior bedroom comfort.", dim: "Length: 78 in (6.5 ft) | Width: 72 in (6 ft) | Headboard Height: 42 in", spec: "Material: Seasoned Teak Wood | Finish: Matte Natural Polish | Warranty: 5 Years Structural Warranty", care: "Wipe gently with a soft dry or slightly damp cotton cloth. Avoid harsh chemical cleaners." },
+      { id: 2, cat: "bedroom", sub: "Chest of Drawers", title: "3-Drawer Wooden Chest Organizer", imgs: ["images/g2.jpg", "images/cot.jpg", "images/g6.webp"], desc: "Compact solid wood storage chest with 3 smooth telescopic sliding drawers for bedroom essentials.", dim: "Height: 36 in | Width: 30 in | Depth: 18 in", spec: "Material: Solid Hardwood | Finish: Honey Oak | Warranty: 3 Years", care: "Clean with dry microfiber cloth. Keep away from direct water spills." },
+      { id: 3, cat: "living", sub: "Carved Teak Sofas", title: "Royal Carved Teak 3+1+1 Sofa Set", imgs: ["images/sofa.jpg", "images/g12.jpg", "images/g4.webp"], desc: "Traditional hand-carved pure teak wood 5-seater living room sofa set built for decades of family gatherings.", dim: "3-Seater: 74 x 30 in | Single Chairs: 28 x 30 in each", spec: "Material: 100% Pure Teak | Polish: High-Gloss Walnut | Warranty: 5 Years Frame Warranty", care: "Dust weekly with a dry cloth; apply wood polish once a year for lasting shine." },
+      { id: 4, cat: "living", sub: "Cushion Sofas", title: "Modern 3-Seater Plush Cushion Sofa", imgs: ["images/g12.jpg", "images/sofa.jpg", "images/g5.jpg"], desc: "Contemporary teak frame sofa featuring high-density sag-free foam and washable olive-green upholstery.", dim: "Length: 76 in | Depth: 32 in | Seat Height: 18 in", spec: "Material: Teak Base + 40-Density Foam | Warranty: 3 Years", care: "Vacuum fabric cushions gently; unzip covers for mild hand wash." },
+      { id: 5, cat: "living", sub: "Lounge & Bamboo Chairs", title: "Slatted Teak Lounge Easy Chair", imgs: ["images/g4.webp", "images/g5.jpg", "images/g1.jpg"], desc: "Ergonomic angled wooden lounge chair designed for relaxed reading and verandah seating.", dim: "Height: 38 in | Width: 26 in | Depth: 34 in", spec: "Material: Seasoned Teak Wood | Warranty: 3 Years", care: "Wipe with clean dry cloth." },
+      { id: 6, cat: "living", sub: "Lounge & Bamboo Chairs", title: "Handcrafted Bamboo Chair & Side Table", imgs: ["images/g5.jpg", "images/g4.webp", "images/g1.jpg"], desc: "Eco-friendly treated cane and bamboo accent chair paired with a round coffee table.", dim: "Chair: 32 x 24 in | Table Diameter: 20 in", spec: "Material: Treated Natural Bamboo & Cane | Warranty: 2 Years", care: "Dust with soft brush; avoid prolonged outdoor rain exposure." },
+      { id: 7, cat: "wardrobe", sub: "Steel Almirahs", title: "2-Door Powder Coated Steel Almirah", imgs: ["images/almirah.jpg", "images/g7.avif", "images/g6.webp"], desc: "Heavy-gauge rust-proof steel bero equipped with a full-length dressing mirror, secret locker, and adjustable shelves.", dim: "Height: 78 in (6.5 ft) | Width: 36 in (3 ft) | Depth: 21 in", spec: "Material: CRCA Heavy Steel | Coating: Anti-Rust Powder Coat | Warranty: 3 Years", care: "Wipe exterior with damp cloth and dry immediately." },
+      { id: 8, cat: "wardrobe", sub: "Wooden Mirror Wardrobes", title: "2-Door Wooden Mirror Wardrobe", imgs: ["images/g6.webp", "images/g7.avif", "images/g8.jpg"], desc: "Modern natural-oak finish wooden wardrobe with center dressing mirror and bottom pull-out drawers.", dim: "Height: 78 in | Width: 42 in | Depth: 22 in", spec: "Material: High-Density Engineered Wood | Warranty: 3 Years", care: "Clean mirror with glass cleaner; wipe wood panels with dry cloth." },
+      { id: 9, cat: "wardrobe", sub: "Wooden Mirror Wardrobes", title: "3-Door Teak Finish Family Almirah", imgs: ["images/g7.avif", "images/g8.jpg", "images/almirah.jpg"], desc: "Spacious 3-door wardrobe offering dedicated hanging space, multiple shelves, and 2 external lockable drawers.", dim: "Height: 78 in | Width: 54 in | Depth: 22 in", spec: "Material: Seasoned Hardwood & Laminate | Warranty: 3 Years", care: "Keep in dry indoor room; wipe with soft cloth." },
+      { id: 10, cat: "dining", sub: "4-Seater Dining Sets", title: "4-Seater Solid Wood Dining Table Set", imgs: ["images/dining.jpg", "images/g9.jpg", "images/g1.jpg"], desc: "Compact family dining table crafted from solid timber, paired with 4 cushioned chairs.", dim: "Table: 48 x 36 in | Chair Height: 36 in", spec: "Material: Solid Wood | Finish: Warm Teak | Warranty: 3 Years", care: "Use coasters for hot vessels; wipe spills immediately." },
+      { id: 11, cat: "dining", sub: "4-Seater Dining Sets", title: "Classic Slat-Back 4-Seater Dining Set", imgs: ["images/g9.jpg", "images/dining.jpg", "images/g3.jpg"], desc: "Timeless vertical slat-back wooden dining chairs with a sturdy rectangular dining table.", dim: "Table: 48 x 34 in | 4 Matching Wooden Chairs", spec: "Material: Seasoned Hardwood | Warranty: 3 Years", care: "Clean with dry or slightly damp soft cloth." },
+      { id: 12, cat: "dining", sub: "Cane Dining Chairs", title: "Woven Rattan & Cane Dining Chairs (Set)", imgs: ["images/g1.jpg", "images/dining.jpg", "images/g5.jpg"], desc: "Artisanal woven cane backrest dining chairs with solid teak wood legs for airy coastal comfort.", dim: "Height: 35 in | Seat Width: 19 in", spec: "Material: Teak Wood + Natural Rattan Cane | Warranty: 3 Years", care: "Dust cane weave gently with a dry brush." },
+      { id: 13, cat: "pooja", sub: "Carved Mandapam", title: "Traditional Carved Om Pooja Mandapam", imgs: ["images/g10.jpg", "images/g11.jpg", "images/cot.jpg"], desc: "Intricately carved wooden pooja cabinet featuring auspicious Om motifs, brass handles, and bottom storage drawer.", dim: "Height: 48 in | Width: 30 in | Depth: 18 in", spec: "Material: Seasoned Teak & Plywood | Warranty: 3 Years", care: "Wipe oil/kumkum marks gently with a dry soft cloth." },
+      { id: 14, cat: "pooja", sub: "Pillared Teak Mandir", title: "Royal Pillared Teak Pooja Mandir", imgs: ["images/g11.jpg", "images/g10.jpg", "images/sofa.jpg"], desc: "Temple-inspired teak mandir with turned pillars, prasad slider tray, and spacious base cabinets.", dim: "Height: 60 in (5 ft) | Width: 36 in (3 ft) | Depth: 20 in", spec: "Material: 100% Seasoned Teak Wood | Warranty: 5 Years", care: "Clean regularly with dry cotton cloth." },
+    { id: 15, cat: "office", sub: "Executive Desks", title: "Executive Office Desk with Drawers", imgs: ["images/office.jpg", "images/g3.jpg", "images/g2.jpg"], desc: "Professional office desk featuring 3 lockable side drawers, smooth keyboard tray, and cable management port.", dim: "Length: 54 in (4.5 ft) | Width: 30 in | Height: 30 in", spec: "Material: Pre-Laminated Heavy Board | Warranty: 2 Years", care: "Wipe surface with soft damp cloth." },
+{ id: 16, cat: "office", sub: "Solid Wood Study Tables", title: "Minimalist Solid Wood Study & Work Table", imgs: ["images/g3.jpg", "images/office.jpg", "images/g9.jpg"], desc: "Sturdy solid wood table ideal for home office setups, laptops, and student study rooms.", dim: "Length: 48 in (4 ft) | Width: 24 in | Height: 30 in", spec: "Material: Seasoned Solid Wood | Warranty: 3 Years", care: "Clean with dry microfiber cloth." }
+];
+function renderGrid(list, heading) {
+document.getElementById('detailView').style.display = 'none';
+document.getElementById('gridView').style.display = 'block';
+document.getElementById('gridHeading').innerText = heading || "All Furniture Collections";
+const box = document.getElementById('furnitureGrid');
+box.innerHTML = list.map(function(p) {
+return '' +
+'' +
+'' +
+'' + p.sub + '' +
+'' + p.title + '' +
+'' + p.desc.substring(0, 65) + '...' +
+'View Angles & Specs →' +
+'' +
+'';
+}).join('');
+}
+function openRoomMenu(cat, btn) {
+document.querySelectorAll('.cat-tab').forEach(function(b) { b.classList.remove('active'); });
+if (btn) btn.classList.add('active');
+const drawer = document.getElementById('subDrawer');
+const pillsBox = document.getElementById('subPillsBox');
+if (cat === 'all') {
+drawer.classList.remove('open');
+renderGrid(products, "All Furniture Collections");
+return;
+}
+const subs = subMenus[cat] || [];
+pillsBox.innerHTML = subs.map(function(s, idx) {
+return '' + s + '';
+}).join('');
+drawer.classList.add('open');
+renderGrid(products.filter(function(p) { return p.cat === cat; }), cat.toUpperCase() + " COLLECTION");
+}
+function filterSub(cat, subName, btn) {
+document.querySelectorAll('.sub-pill').forEach(function(p) { p.classList.remove('active'); });
+btn.classList.add('active');
+if (subName.indexOf("All ") === 0) {
+renderGrid(products.filter(function(p) { return p.cat === cat; }), subName);
+} else {
+renderGrid(products.filter(function(p) { return p.sub === subName; }), subName);
+}
+}
+function searchCatalog() {
+const q = document.getElementById('liveSearchInput').value.toLowerCase();
+const filtered = products.filter(function(p) {
+return p.title.toLowerCase().indexOf(q) !== -1 || p.sub.toLowerCase().indexOf(q) !== -1 || p.desc.toLowerCase().indexOf(q) !== -1;
+});
+renderGrid(filtered, q ? 'Search Results for "' + q + '"' : "All Furniture Collections");
+}
+function openProductDetail(id) {
+const p = products.find(function(item) { return item.id === id; });
+if (!p) return;
+document.getElementById('gridView').style.display = 'none';
+document.getElementById('detailView').style.display = 'block';
+window.scrollTo({ top: 150, behavior: 'smooth' });
+document.getElementById('dtMainImg').src = p.imgs[0];
+document.getElementById('dtCatTag').innerText = p.cat + " / " + p.sub;
+document.getElementById('dtTitle').innerText = p.title;
+document.getElementById('dtDesc').innerText = p.desc;
+document.getElementById('dtDim').innerText = p.dim;
+document.getElementById('dtSpec').innerText = p.spec;
+document.getElementById('dtCare').innerText = p.care;
+document.getElementById('dtQuoteBtn').onclick = function() { openQuoteModal(p.title); };
+document.getElementById('dtThumbs').innerHTML = p.imgs.map(function(src, idx) {
+return '' +
+'' +
+'';
+}).join('');
+const sameCat = products.filter(function(item) { return item.cat === p.cat && item.id !== p.id; });
+const others = products.filter(function(item) { return item.cat !== p.cat && item.id !== p.id; });
+const fourItems = sameCat.concat(others).slice(0, 4);
+
+document.getElementById('relatedRow').innerHTML = fourItems.map(function(r) {
+  return '<div class="rel-card" onclick="openProductDetail(' + r.id + ')">' +
+    '<img src="' + r.imgs[0] + '" alt="' + r.title + '" style="width:100%; height:170px; object-fit:cover; display:block;">' +
+    '<h4>' + r.title + '</h4>' +
+  '</div>';
+}).join('');
+
+}
+function switchAngle(src, box) {
+document.getElementById('dtMainImg').src = src;
+document.querySelectorAll('.thumb-box').forEach(function(t) { t.classList.remove('active'); });
+box.classList.add('active');
+}
+function backToGrid() {
+document.getElementById('detailView').style.display = 'none';
+document.getElementById('gridView').style.display = 'block';
+}
+window.addEventListener('DOMContentLoaded', function() {
+const params = new URLSearchParams(window.location.search);
+const catParam = params.get('cat');
+if (catParam && subMenus[catParam]) {
+const targetBtn = Array.from(document.querySelectorAll('.cat-tab')).find(function(b) {
+return b.getAttribute('onclick').indexOf("'" + catParam + "'") !== -1;
+});
+openRoomMenu(catParam, targetBtn);
+} else {
+renderGrid(products);
+}
+});

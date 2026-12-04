@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gallery | Ammaiyappan Furnitures Udangudi</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .hotspot-stage {
+      position: relative; max-width: 1000px; height: 500px; margin: 0 auto 45px;
+      border-radius: 16px; overflow: hidden; border: 3px solid var(--brand-gold);
+      box-shadow: 0 15px 35px rgba(74, 0, 128, 0.18);
+    }
+    .hotspot-stage > img { width: 100%; height: 100%; object-fit: cover; }
+    .pin-dot {
+      position: absolute; width: 38px; height: 38px; border-radius: 50%;
+      background: var(--brand-magenta); color: var(--white); border: 3px solid var(--brand-gold);
+      font-size: 1.3rem; font-weight: 900; display: flex; justify-content: center; align-items: center;
+      cursor: pointer; animation: pulsePin 1.8s infinite; z-index: 5; transition: 0.3s;
+    }
+    .pin-dot:hover, .pin-dot.active { background: var(--brand-purple); transform: scale(1.18); }
+    @keyframes pulsePin {
+      0% { box-shadow: 0 0 0 0 rgba(216, 0, 115, 0.7); }
+      70% { box-shadow: 0 0 0 16px rgba(216, 0, 115, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(216, 0, 115, 0); }
+    }
+    .hotspot-card {
+      position: absolute; bottom: 22px; right: 22px; width: 300px;
+      background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(8px);
+      border-radius: 12px; padding: 16px; border-top: 4px solid var(--brand-magenta);
+      box-shadow: 0 12px 28px rgba(0,0,0,0.25); z-index: 6; transition: 0.3s;
+    }
+    .hotspot-card img { width: 100%; height: 135px; object-fit: cover; border-radius: 8px; margin-bottom: 10px; }
+    .hotspot-card h4 { color: var(--brand-purple); margin-bottom: 4px; }
+    .hotspot-card p { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 10px; }
+
+        .gal-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 22px; }
+    .gal-item {
+      position: relative; height: 250px; border-radius: 14px; overflow: hidden;
+      border: 2px solid #eadcf5; cursor: pointer;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s ease, border-color 0.45s ease;
+    }
+    /* Diagonal Glossy Glass Shine Sweep */
+    .gal-item::before {
+      content: ''; position: absolute; top: 0; left: -120%; width: 60%; height: 100%;
+      background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+      transform: skewX(-25deg); z-index: 3; transition: left 0.7s ease;
+    }
+    .gal-item:hover::before { left: 140%; }
+    .gal-item:hover {
+      transform: translateY(-10px) scale(1.03);
+      border-color: var(--brand-gold);
+      box-shadow: 0 18px 36px rgba(74, 0, 128, 0.25);
+    }
+    .gal-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
+    .gal-item:hover img { transform: scale(1.12); }
+    .gal-tag {
+      position: absolute; bottom: 0; left: 0; right: 0; z-index: 2;
+      background: linear-gradient(transparent, rgba(74, 0, 128, 0.94));
+      color: var(--brand-gold); padding: 28px 16px 14px; font-weight: 800; font-size: 0.95rem;
+      transform: translateY(100%); transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .gal-tag::after { content: 'View \2192'; font-size: 0.8rem; background: var(--brand-magenta); color: #fff; padding: 3px 10px; border-radius: 12px; }
+    .gal-item:hover .gal-tag { transform: translateY(0); }
+
+  </style>
+</head>
+<body>
+
+  <div class="top-bar">
+  <div>Call Us: <a href="tel:+918344667979">+91 83446 67979 / 88074 37979</a> &nbsp;|&nbsp; Udangudi, Tiruchendur</div>
+  <div class="top-socials">
+    <!-- WhatsApp -->
+    <a href="https://wa.me/918344667979" target="_blank" rel="noopener" title="WhatsApp" aria-label="WhatsApp">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm5.82 14.01c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.17-4.94-4.36-.14-.19-1.18-1.57-1.18-3 0-1.43.75-2.13 1.01-2.42.27-.29.58-.36.78-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.19-.15.31-.29.48-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.35 1.46.29.14.46.12.63-.07.17-.19.73-.85.92-1.14.19-.29.39-.24.66-.14.27.1 1.7.8 1.99.95.29.14.49.22.56.34.07.12.07.69-.17 1.37z"/></svg>
+    </a>
+    <!-- Instagram -->
+    <a href="https://instagram.com" target="_blank" rel="noopener" title="Instagram" aria-label="Instagram">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2zm-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6zm9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25zM12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/></svg>
+    </a>
+    <!-- Facebook -->
+    <a href="https://facebook.com" target="_blank" rel="noopener" title="Facebook" aria-label="Facebook">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/></svg>
+    </a>
+  </div>
+</div>
+
+  <header>
+    <a href="index.html" class="brand-box">
+      <img src="images/logo.jpg" alt="AF Logo" class="brand-logo-img">
+      <div class="brand-divider"></div>
+      <div class="brand-text"><h1>AMMAIYAPPAN FURNITURES</h1></div>
+    </a>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li class="dropdown">
+          <a href="furniture.html">All Furniture &#9662;</a>
+          <div class="dropdown-menu">
+            <a href="furniture.html?cat=bedroom">Wooden Cots & Beds</a>
+            <a href="furniture.html?cat=living">Luxury Sofa Sets</a>
+            <a href="furniture.html?cat=wardrobe">Steel & Wood Almirahs</a>
+            <a href="furniture.html?cat=dining">Dining Table Sets</a>
+            <a href="furniture.html?cat=pooja">Pooja Mandapams</a>
+            <a href="furniture.html?cat=office">Office & Study</a>
+          </div>
+        </li>
+        <li><a href="gallery.html" class="active">Gallery</a></li>
+        <li><a href="contact.html">Contact Us</a></li>
+      </ul>
+    </nav>
+    <button onclick="openQuoteModal()" class="btn-quote">GET A QUOTE</button>
+  </header>
+
+  <div class="page-hero" style="background-image: url('images/gal.webp');">
+    <h2>Showroom Gallery</h2>
+    <p>TAP THE PULSING + PINS TO EXPLORE FURNITURE DETAILS</p>
+  </div>
+  <section class="reveal">
+    <h2 class="section-title">Interactive Room Hotspot Showcase</h2>
+    <p class="section-sub">Click any glowing <strong>+</strong> pin on the room to inspect individual furniture pieces</p>
+
+    <div class="hotspot-stage">
+      <img src="images/g12.jpg" alt="Showroom Room View">
+           <button class="pin-dot active" style="top: 74%; left: 39%;" onclick="selectHotspot(0, this)">+</button>
+      <button class="pin-dot" style="top: 72%; left: 53%;" onclick="selectHotspot(1, this)">+</button>
+      <button class="pin-dot" style="top: 68%; left: 60%;" onclick="selectHotspot(2, this)">+</button>
+      <button class="pin-dot" style="top: 56%; left: 45%;" onclick="selectHotspot(3, this)">+</button>
+
+      <div class="hotspot-card" id="hsCard">
+        <img id="hsImg" src="images/g12.jpg" alt="Preview">
+        <h4 id="hsTitle">Modern 3-Seater Teak Sofa</h4>
+        <p id="hsDesc">Pure teak wood frame with high-density plush fabric cushions.</p>
+        <a id="hsLink" href="furniture.html?cat=living" class="btn" style="padding: 7px 16px; font-size: 0.85rem;">View in Catalog &rarr;</a>
+      </div>
+    </div>
+
+    <h3 class="section-title" style="font-size: 1.7rem; margin-top: 20px;">Complete Showroom Collection</h3>
+    <p class="section-sub">Hover over any photo to see the furniture name</p>
+
+    <div class="gal-grid">
+      <div class="gal-item" onclick="location.href='furniture.html?cat=dining'"><img src="images/g1.jpg" alt="g1"><div class="gal-tag">WOVEN CANE CHAIRS</div></div>
+      <div class="gal-item" onclick="location.href='furniture.html?cat=wardrobe'"><img src="images/g2.jpg" alt="g2"><div class="gal-tag">3-DRAWER CHEST</div></div>
+      <div class="gal-item" onclick="location.href='furniture.html?cat=office'"><img src="images/g3.jpg" alt="g3"><div class="gal-tag">SOLID WOODEN TABLE</div></div>
+      <div class="gal-item" onclick="location.href='furniture.html?cat=living'"><img src="images/g4.webp" alt="g4"><div class="gal-tag">WOODEN LOUNGE CHAIR</div></div>
+      <div class="gal-item" onclick="location.href='furniture.html?cat=living'"><img src="images/g5.jpg" alt="g5"><div class="gal-tag">BAMBOO CHAIR & TABLE</div></div>
+      <div class="gal-item" onclick="location.href='furniture.html?cat=wardrobe'"><img src="images/g6.webp" alt="g6"><div class="gal-tag">2-DOOR MIRROR WARDROBE</div></div>
+      <div class="gal-item" onclick="location.href='furniture.html?cat=wardrobe'"><img src="images/g7.avif" alt="g7"><div class="gal-tag">3-DOOR TEAK ALMIRAH</div></div>
+      <div class="gal-item" onclick="location.href='furniture.html?cat=wardrobe'"><img src="images/g8.jpg" alt="g8"><div class="gal-tag">MULTI-SHELF CUPBOARD</div></div>
+      <div class="gal-item" onclick="location.href='furniture.html?cat=dining'"><img src="images/g9.jpg" alt="g9"><div class="gal-tag">4-SEATER DINING SET</div></div>
+      <div class="gal-item" onclick="location.href='furniture.html?cat=pooja'"><img src="images/g10.jpg" alt="g10"><div class="gal-tag">CARVED POOJA MANDAPAM</div></div>
+      <div class="gal-item" onclick="location.href='furniture.html?cat=pooja'"><img src="images/g11.jpg" alt="g11"><div class="gal-tag">TEAK POOJA MANDIR</div></div>
+      <div class="gal-item" onclick="location.href='furniture.html?cat=living'"><img src="images/g12.jpg" alt="g12"><div class="gal-tag">MODERN TEAK SOFA</div></div>
+    </div>
+  </section>
+
+  <div class="modal" id="quoteModal">
+    <div class="modal-content">
+      <span class="close-modal" onclick="closeQuoteModal()">&times;</span>
+      <h3 style="color: var(--brand-purple); margin-bottom: 12px;">Request a Quick Quote</h3>
+      <form onsubmit="sendQuoteWhatsApp(event)">
+        <input type="text" id="qName" placeholder="Your Name" required style="width:100%; padding:10px; margin-bottom:12px; border:1px solid #ccc; border-radius:6px;">
+        <input type="tel" id="qPhone" placeholder="Mobile Number" required style="width:100%; padding:10px; margin-bottom:12px; border:1px solid #ccc; border-radius:6px;">
+        <input type="text" id="qItem" placeholder="Furniture Requirement" required style="width:100%; padding:10px; margin-bottom:15px; border:1px solid #ccc; border-radius:6px;">
+        <button type="submit" class="btn" style="width:100%; justify-content:center;">Send Quote Request &rarr;</button>
+      </form>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-grid" style="grid-template-columns: 1.3fr 0.8fr 1.1fr 1fr; gap: 32px; align-items: start;">
+      <!-- Column 1: Logo, Tagline & Round SVG Social Icons -->
+      <div>
+        <div style="display:flex; align-items:center; gap:12px; margin-bottom:14px;">
+          <img src="images/logo.jpg" alt="AF Logo" style="width:52px; height:52px; border-radius:50%; object-fit:cover; border:2px solid var(--brand-gold);">
+          <h4 style="margin-bottom:0; font-size:1.08rem;">AMMAIYAPPAN FURNITURES</h4>
+        </div>
+        <p style="font-size:0.9rem; line-height:1.65; color:#e9d5ff; margin-bottom:16px;">
+          <strong>The Address of Quality</strong> (Prop: R. Vetrivel). Pure Teak Wood, Heavy Steel Almirahs &amp; Luxury Home Furniture Showroom in Udangudi.
+        </p>
+        <div class="footer-socials" style="display:flex; gap:12px; align-items:center;">
+          <!-- WhatsApp Circle Icon -->
+          <a href="https://wa.me" target="_blank" title="WhatsApp" style="width:38px; height:38px; border-radius:50%; display:inline-flex; align-items:center; justify-content:center; padding:0; background:rgba(255,255,255,0.12); border:1px solid var(--brand-gold);">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm5.82 14.01c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.17-4.94-4.36-.14-.19-1.18-1.57-1.18-3 0-1.43.75-2.13 1.01-2.42.27-.29.58-.36.78-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.19-.15.31-.29.48-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.35 1.46.29.14.46.12.63-.07.17-.19.73-.85.92-1.14.19-.29.39-.24.66-.14.27.1 1.7.8 1.99.95.29.14.49.22.56.34.07.12.07.69-.17 1.37z"/></svg>
+          </a>
+          <!-- Instagram Circle Icon -->
+          <a href="https://instagram.com" target="_blank" title="Instagram" style="width:38px; height:38px; border-radius:50%; display:inline-flex; align-items:center; justify-content:center; padding:0; background:rgba(255,255,255,0.12); border:1px solid var(--brand-gold);">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2zm-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6zm9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25zM12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/></svg>
+          </a>
+          <!-- Facebook Circle Icon -->
+          <a href="https://facebook.com" target="_blank" title="Facebook" style="width:38px; height:38px; border-radius:50%; display:inline-flex; align-items:center; justify-content:center; padding:0; background:rgba(255,255,255,0.12); border:1px solid var(--brand-gold);">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Column 2: Quick Links -->
+      <div>
+        <h4 style="margin-bottom:14px;">Quick Links</h4>
+        <ul style="line-height:2.1;">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="furniture.html">All Furniture</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+      </div>
+
+      <!-- Column 3: Get In Touch -->
+      <div>
+        <h4 style="margin-bottom:14px;">Get In Touch</h4>
+        <p style="font-size:0.78rem; color:var(--brand-gold); font-weight:700; letter-spacing:1px; margin-bottom:4px;">CALL US</p>
+        <p style="font-size:0.9rem; margin-bottom:12px;">+91 83446 67979<br>+91 88074 37979 | 95146 67979</p>
+        <p style="font-size:0.78rem; color:var(--brand-gold); font-weight:700; letter-spacing:1px; margin-bottom:4px;">ADDRESS</p>
+        <p style="font-size:0.9rem; line-height:1.55;">123/1 Paramankurichi Road,<br>Near Salma Matriculation School,<br>Udangudi – 628 203, Tamil Nadu.</p>
+      </div>
+
+      <!-- Column 4: Compact Location Map -->
+      <div>
+        <h4 style="margin-bottom:14px;">Location</h4>
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3946.5886384301502!2d78.03107279999999!3d8.441993300000002!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3b0385ea11a4bef5%3A0x1e5e772942eea6c7!2sAmmaiyappan%20Furniture!5e0!3m2!1sen!2sin!4v1796281505043!5m2!1sen!2sin" width="400" height="300" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+      </div>
+    </div>
+
+    <div class="footer-bottom" style="width:100%; display:block; text-align:center; margin-top:26px; padding-top:16px; border-top:1px solid rgba(255,255,255,0.15);">
+      &copy; 2026 All rights reserved by Ammaiyappan Furnitures Udangudi
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+  <script>
+       const hotspots = [
+      { title: "Slatted Teak Lounge Accent Chair", desc: "Ergonomic living room accent chair with solid wood base.", img: "images/g4.webp", link: "furniture.html?cat=living" },
+      { title: "Luxury Cushioned Living Armchair", desc: "High-density foam armchair crafted for modern living halls.", img: "images/g5.jpg", link: "furniture.html?cat=living" },
+      { title: "Modern 3-Seater Living Room Sofa", desc: "Pure teak wood frame with plush fabric upholstery.", img: "images/sofa2.jpg", link: "furniture.html?cat=living" },
+      { title: "Multi-Shelf Wooden Display & Storage", desc: "Contemporary wall-mounted & floor storage cabinet unit.", img: "images/g8.jpg", link: "furniture.html?cat=wardrobe" }
+    ];
+
+    function selectHotspot(i, btn) {
+      document.querySelectorAll('.pin-dot').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('hsImg').src = hotspots[i].img;
+      document.getElementById('hsTitle').innerText = hotspots[i].title;
+      document.getElementById('hsDesc').innerText = hotspots[i].desc;
+      document.getElementById('hsLink').href = hotspots[i].link;
+    }
+  </script>
+</body>
+</html>
